@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>กฎ GHOST TOWNS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+  /* Layout: frosted sticky brand+search bar, wrapping glass page buttons, one centered column of glass rule panels on a dark red-lit ground (server red-black palette) */
+  :root {
+    --ground: #0a0909;
+    --ink: #ffffff;
+    --muted: #a7a7a7;
+    --sheet: rgba(255, 255, 255, .045);
+    --rule: rgba(255, 255, 255, .10);
+    --red: #6d0500;
+    --red-hot: #a00800;
+    --red-text: #ff5a4c;
+    --red-soft: rgba(160, 8, 0, .18);
+    --red-line: rgba(160, 8, 0, .6);
+    --blood: var(--red-text);
+    --blood-soft: var(--red-soft);
+    --accent: var(--red-hot);
+    --paper: rgba(0, 0, 0, .35);
+    --money: #7dffb0;
+    --card-y: #e7b416;
+    --card-o: #e67a14;
+    --card-r: #d3241b;
+    --sev-red: #e5372c;
+    --sev-orange: #ef8a24;
+    --sev-yellow: #e7b416;
+    --sev-fine: #5aa9e6;
+    --case-red: #e5372c;
+    --case-orange: #ef8a24;
+    --case-yellow: #e7b416;
+    --case-black: #8f8a88;
+    --display: "Kanit", "Noto Sans Thai", system-ui, sans-serif;
+    --body: "IBM Plex Sans Thai", "Kanit", "Noto Sans Thai", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 130px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--paper); color: var(--ink); font: 400 16px/1.75 var(--body); }
+
+  .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: #120d0c; color: #f6efe9; border-bottom: 3px solid var(--blood); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: #120d0c; }
+  .top-in { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 60px; padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+  .brand img { width: 56px; height: auto; margin-block: -6px; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .6)); }
+  .brand b { font: 600 18px/1 var(--display); letter-spacing: .08em; }
+  .brand small { display: block; font: 400 12px/1.3 var(--display); color: #c8b8ae; letter-spacing: .02em; }
+  .search { margin-left: auto; position: relative; flex: 0 1 300px; min-width: 0; }
+  .search input { width: 100%; height: 40px; padding: 0 14px 0 38px; border-radius: 8px; border: 1px solid #3a2c29; background: #1f1715; color: #f6efe9; font: 400 15px var(--body); }
+  .search input::placeholder { color: #9a8b84; }
+  .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .search svg { position: absolute; left: 12px; top: 11px; width: 18px; height: 18px; stroke: #9a8b84; fill: none; stroke-width: 2; }
+  .tabs-wrap { background: #120d0c; border-bottom: 1px solid #2a1f1d; }
+  .tab-ico { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+  .pages a { display: inline-flex !important; align-items: center; gap: 7px; }
+  .pages a[aria-current="page"] .tab-ico { opacity: 1; }
+  .head-row { display: flex; align-items: center; gap: 16px; }
+  .doc-head h1 .emo { -webkit-text-fill-color: initial; color: initial; background: none; }
+  .head-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+  .tabs-in { max-width: 980px; margin: 0 auto; padding-block: 0 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .pages { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pages li { flex: none; }
+  .pages a { display: block; padding: 6px 12px; border-radius: 8px; border: 1px solid #3a2c29; color: #e7ddd6; text-decoration: none; font: 500 14px/1.4 var(--display); white-space: nowrap; }
+  .pages a:hover { background: #1f1715; color: #fff; }
+  .pages a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pages a:focus-visible, .jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .shell { max-width: 980px; margin: 0 auto; padding-block: 28px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .jump { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .jump a { display: block; padding: 4px 10px; border-radius: 6px; background: var(--sheet); border: 1px solid var(--rule); color: var(--muted); text-decoration: none; font: 400 13px/1.5 var(--display); }
+  .jump a:hover { color: var(--ink); border-color: var(--blood); }
+
+  .doc { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .doc-head { display: flex; flex-direction: column; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+  .eyebrow { font: 600 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--blood); }
+  .doc-head h1 { margin: 0; font: 700 clamp(26px, 4.2vw, 40px)/1.2 var(--display); text-wrap: balance; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; background: var(--sheet); border: 1px solid var(--rule); font: 500 13px var(--display); color: var(--muted); }
+  .legend i { width: 10px; height: 14px; border-radius: 2px; display: inline-block; }
+
+  .sec { margin-top: 18px; padding: 14px 18px; border-radius: 10px; background: #120d0c; color: #f6efe9; font: 600 clamp(18px, 2.4vw, 22px)/1.35 var(--display); text-wrap: balance; }
+  .sec:first-of-type { margin-top: 0; }
+  .rule { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .rule-title { margin: 0; font: 600 18px/1.4 var(--display); color: var(--ink); text-wrap: balance; }
+  .rule-title .code { margin-left: 8px; padding: 1px 7px; border-radius: 5px; background: var(--blood-soft); color: var(--blood); font: 600 12px/1.6 var(--display); letter-spacing: .03em; vertical-align: 2px; white-space: nowrap; }
+  .sub { margin: 4px 0 0; font: 600 16.5px/1.4 var(--display); color: var(--ink); }
+  .para { margin: 0; max-width: 72ch; overflow-wrap: anywhere; white-space: pre-line; }
+  .para strong, .item strong { font-weight: 700; }
+  .lbl { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 5px; background: var(--paper); border: 1px solid var(--rule); font: 600 13px/1.7 var(--display); color: var(--muted); }
+  .penalty { padding: 10px 14px; border-radius: 8px; background: var(--blood-soft); border-left: 4px solid var(--blood); }
+  .penalty .lbl { background: var(--blood); border-color: var(--blood); color: #fff; }
+  .items { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .item { position: relative; padding-left: 20px; max-width: 72ch; overflow-wrap: anywhere; white-space: pre-line; }
+  .item::before { content: ""; position: absolute; left: 4px; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--blood); transform: rotate(45deg); }
+  .item.penalty { padding: 10px 14px 10px 14px; }
+  .item.penalty::before { display: none; }
+  .gd { color: var(--money); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  mark { background: #ffe58a; color: #17130f; border-radius: 3px; padding: 0 2px; }
+
+  .status { padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--rule); color: var(--muted); font: 400 14px/1.6 var(--display); }
+  .empty { padding: 28px; text-align: center; color: var(--muted); font: 500 15px var(--display); }
+  .foot { margin-top: 24px; color: var(--muted); font: 400 13px/1.6 var(--display); }
+
+  @media (max-width: 720px) {
+    .brand small { display: none; }
+  }
+  @media (max-width: 560px) {
+    .top-in { flex-wrap: wrap; row-gap: 8px; }
+    .brand span { display: none; }
+    .cat { flex: 1; }
+    .search { flex: 1 0 100%; }
+    .brand b { font-size: 15px; }
+    .rule { padding: 14px; }
+    .sec { padding: 12px 14px; }
+  }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--ground); }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(10, 9, 9, .55) 0%, rgba(10, 9, 9, .78) 45%, rgba(10, 9, 9, .9) 100%),
+      radial-gradient(1100px 700px at 50% 0%, transparent 30%, rgba(10, 9, 9, .55) 100%),
+      url("bg-entrance.webp") center 30% / cover no-repeat;
+  }
+  .shell { position: relative; z-index: 0; }
+  .top, body::before { background: rgba(12, 12, 15, .62); }
+  .top { -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  .tabs-wrap { background: transparent; border: 0; }
+  .pages { gap: 5px; }
+  .pages a { font-size: 13px; padding: 4px 12px; gap: 6px; }
+  .tab-ico { width: 14px; height: 14px; }
+  .cat { min-width: 0; }
+  .cat-btn { list-style: none; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 16px; border-radius: 999px; cursor: pointer; background: linear-gradient(135deg, var(--red-hot), var(--red)); border: 1px solid var(--red-line); color: #fff; font: 600 14px/1 var(--display); white-space: nowrap; user-select: none; }
+  .cat-btn::-webkit-details-marker { display: none; }
+  .cat-btn > span { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .cat-btn:hover { filter: brightness(1.12); }
+  .cat-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .cat-chev { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .cat[open] .cat-chev { transform: rotate(180deg); }
+  .cat { position: relative; }
+  .cat .tabs-wrap { position: absolute; z-index: 30; left: 0; top: calc(100% + 10px); width: min(540px, calc(100vw - 32px)); max-height: calc(100dvh - 90px); overflow-y: auto; padding: 8px; border-radius: 18px; background: #141112; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 60px rgba(0, 0, 0, .65), 0 0 0 1px rgba(0, 0, 0, .4); }
+  .cat[open] .tabs-wrap { animation: catIn .16s ease-out; }
+  @keyframes catIn { from { opacity: 0; transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .cat[open] .tabs-wrap { animation: none; } }
+  .cat .tabs-in { max-width: none; padding: 0; }
+  .cat .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .cat .pages a { display: flex !important; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border: 0; border-radius: 12px; background: transparent; color: #d9d2cf; font: 500 14px/1.3 var(--display); white-space: normal; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .cat .pages .tab-ico { box-sizing: content-box; width: 16px; height: 16px; padding: 7px; border-radius: 9px; background: rgba(255, 255, 255, .06); opacity: 1; }
+  .cat .pages a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+  .cat .pages a:hover .tab-ico { background: rgba(255, 255, 255, .1); }
+  .cat .pages a[aria-current="page"] { background: rgba(160, 8, 0, .18); color: #fff; font-weight: 600; }
+  .cat .pages a[aria-current="page"] .tab-ico { background: linear-gradient(135deg, var(--red-hot), var(--red)); }
+  @media (max-width: 560px) {
+    .top-in { position: relative; }
+    .cat { position: static; }
+    .cat .tabs-wrap { left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); width: auto; top: 54px; }
+    .cat .pages a { gap: 9px; padding: 7px 8px 7px 6px; font-size: 13px; }
+  }
+  .brand b { font-weight: 500; letter-spacing: .26em; }
+  .pages a { border-color: var(--rule); background: rgba(255, 255, 255, .045); color: #ebe6e4; border-radius: 999px; padding: 6px 14px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .pages a:hover { background: rgba(255, 255, 255, .10); color: #fff; }
+  .pages a[aria-current="page"] { background: linear-gradient(135deg, var(--red-hot), var(--red)); border-color: var(--red-line); color: #fff; font-weight: 600; }
+  .search input { border-radius: 999px; background: rgba(0, 0, 0, .35); border-color: var(--rule); }
+  .eyebrow { color: var(--muted); letter-spacing: .26em; }
+  .doc-head h1 { font-weight: 500; background: linear-gradient(180deg, #ffffff, #cfc7c5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sec { position: relative; margin-top: 34px; padding: 0 2px 12px 18px; background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .14); border-radius: 0; color: #fff; font-size: clamp(19px, 2.6vw, 24px); }
+  .sec::before { content: ""; position: absolute; left: 0; top: .28em; bottom: 16px; width: 4px; border-radius: 4px; background: var(--red-hot); }
+  .sec + .rule, .sec + .group { margin-top: 4px; }
+  .rule { background: var(--sheet); border: 1px solid rgba(255, 255, 255, .09); border-radius: 18px; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 10px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06); }
+  .rule-title .code { background: rgba(255, 255, 255, .06); color: #cfc9c7; border-radius: 999px; }
+  .lbl { border-radius: 999px; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); color: #cfc9c7; }
+  .penalty { background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .10); border-left: 1px solid rgba(255, 255, 255, .10); border-radius: 12px; }
+  .penalty .lbl { background: var(--red-hot); border-color: var(--red-hot); color: #fff; }
+  .item::before { background: #6f6a69; border-radius: 50%; transform: none; }
+  .jump a, .legend span { border-radius: 999px; background: rgba(255, 255, 255, .045); border-color: var(--rule); }
+  .jump a:hover { border-color: rgba(255, 255, 255, .3); color: #fff; }
+
+  .group { display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 20px; border-radius: 20px; background: var(--sheet); border: 1px solid rgba(255, 255, 255, .09); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 10px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06); }
+  .group-title { margin: 0; padding: 2px 2px 14px; border-bottom: 1px solid rgba(255, 255, 255, .08); font: 600 20px/1.35 var(--display); color: #fff; text-wrap: balance; }
+  .group-title .code { margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .06); color: #cfc9c7; font: 600 12px/1.6 var(--display); vertical-align: 3px; white-space: nowrap; }
+  .group-intro { display: flex; flex-direction: column; gap: 10px; padding: 0 2px; }
+  .group .rule { background: rgba(0, 0, 0, .24); border-radius: 14px; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 16px 18px; }
+  .group .rule-title { font-size: 16.5px; }
+  .rule[data-sev] { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--sev) 32%, rgba(255, 255, 255, .09)); background: linear-gradient(135deg, color-mix(in srgb, var(--sev) 9%, transparent), transparent 46%), var(--sheet); }
+  [data-sev="red"] { --sev: var(--sev-red); }
+  [data-sev="orange"] { --sev: var(--sev-orange); }
+  [data-sev="yellow"] { --sev: var(--sev-yellow); }
+  [data-sev="fine"] { --sev: var(--sev-fine); }
+  .rule[data-sev] .rule-title { color: color-mix(in srgb, var(--sev) 62%, #fff); }
+  .penalty[data-sev] { border-color: color-mix(in srgb, var(--sev) 40%, transparent); background: color-mix(in srgb, var(--sev) 8%, transparent); }
+  .penalty[data-sev] .lbl { background: var(--sev); border-color: var(--sev); color: #120d0c; }
+  .rule[data-case] { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--case) 38%, rgba(255, 255, 255, .09)); background: linear-gradient(135deg, color-mix(in srgb, var(--case) 11%, transparent), transparent 50%), var(--sheet); }
+  .rule[data-case="red"] { --case: var(--case-red); }
+  .rule[data-case="orange"] { --case: var(--case-orange); }
+  .rule[data-case="yellow"] { --case: var(--case-yellow); }
+  .rule[data-case="black"] { --case: var(--case-black); background: linear-gradient(160deg, #050505, #0d0b0b 60%, #141111); border-color: rgba(255, 255, 255, .28); box-shadow: 0 10px 40px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(0, 0, 0, .6); }
+  .rule[data-case] .rule-title { color: color-mix(in srgb, var(--case) 62%, #fff); }
+  .rule[data-case="black"] .rule-title { color: #f2eeec; }
+  .case-tag { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--case) 18%, transparent); color: color-mix(in srgb, var(--case) 72%, #fff); font: 600 12px/1.6 var(--display); }
+  .case-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--case); }
+  .rule[data-case="black"] .case-tag { background: #050505; border: 1px solid rgba(255, 255, 255, .22); color: #f2eeec; }
+  .rule[data-case="black"] .case-tag::before { background: #050505; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55); }
+  .sev-tag { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--sev) 16%, transparent); color: color-mix(in srgb, var(--sev) 70%, #fff); font: 600 12px/1.6 var(--display); letter-spacing: .02em; }
+  .sev-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sev); }
+  .sevkey { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sevkey span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .045); border: 1px solid var(--rule); color: #e4dedc; font: 500 13px/1.5 var(--display); }
+  .sevkey i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#terms" aria-label="GHOST TOWNS หน้าแรกกฎ">
+      <img src="logo-anim.webp" alt="GHOST TOWNS" width="56" height="47">
+      <span><b>GHOST TOWNS</b><small>กฎและข้อบังคับของเมือง</small></span>
+    </a>
+    <details class="cat" id="cat">
+      <summary class="cat-btn" aria-label="เลือกหมวดกฎ"><span id="catNow"></span><svg class="cat-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <nav class="tabs-wrap" aria-label="หมวดกฎ"><div class="tabs-in"><ul class="pages" id="pages"></ul></div></nav>
+    </details>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="ค้นหากฎ เช่น RDM, ใบแดง, SafeZone" aria-label="ค้นหากฎ">
+    </label>
+  </div>
+</header>
+
+<div class="shell">
+  <main class="doc" id="doc">
+    <div class="status">กำลังโหลดกฎ...</div>
+  </main>
+</div>
+
+<script>
+  const ICONS = {
+    terms: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    general: '<path d="M12 3 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+    newbie: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/>',
+    country: '<path d="M4 21V4M4 4h12l-2 4 2 4H4"/>',
+    events: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 3M17 6h3a3 3 0 0 1-3 3"/>',
+    zones: '<path d="M12 21s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    report: '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>',
+    police: '<path d="M12 2.5 19.5 5v6c0 5-3.2 8.6-7.5 10.5C7.7 19.6 4.5 16 4.5 11V5z"/><path d="m12 8 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>',
+    medic: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    council: '<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10 12 3l10 7z"/>',
+    discord: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M15 10h.01"/>',
+    twitter: '<path d="M3 11v2l13 5V6z"/><path d="M16 9a3 3 0 0 1 0 6M7 14v4a2 2 0 0 0 4 0v-2"/>',
+    transform: '<path d="M12 3c4.4 0 7 3.1 7 7v11l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21V10c0-3.9 2.6-7 7-7z"/><path d="M9.5 10h.01M14.5 10h.01"/>',
+  };
+  const DEFAULT_ICON = '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>';
+  const iconSvg = (slug, cls) => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[slug] || DEFAULT_ICON}</svg>`;
+  const SHEET_CSV_URL = "";
+  const FALLBACK_CSV = "rules.csv";
+
+  function parseCsv(text) {
+    const rows = [];
+    let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false; }
+        else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); field = "";
+        if (row.length > 1 || row[0] !== "") rows.push(row);
+        row = [];
+      } else field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    const head = rows.shift().map((h) => h.trim());
+    return rows.map((r) => Object.fromEntries(head.map((h, k) => [h, r[k] ?? ""])));
+  }
+
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const CARD = { "🟨": "card-y", "🟧": "card-o", "🟥": "card-r" };
+
+  function inline(raw) {
+    let h = esc(raw).replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+    h = h.replace(/(\d{1,3}(?:,\d{3})+\s*(?:GD|\$|IC))/g, '<span class="gd">$1</span>');
+    return h;
+  }
+
+  function leadLabel(raw) {
+    const m = raw.match(/^\*\*([^*]{1,60}?:)\*\*\s*/);
+    if (!m) return null;
+    return { label: m[1], rest: raw.slice(m[0].length) };
+  }
+
+  const isPenalty = (label) => /บทลงโทษ/.test(label);
+  const SEV_RANK = { fine: 1, yellow: 2, orange: 3, red: 4 };
+  const CASE_OF = [["แดง", "red", "คดีแดง"], ["ส้ม", "orange", "คดีส้ม"], ["เหลือง", "yellow", "คดีเหลือง"], ["ดำ", "black", "คดีดำ"]];
+  function caseOfTitle(text) {
+    const t = plain(text);
+    for (const [word, key, label] of CASE_OF) if (new RegExp("คดี" + word + "(?![ก-๙])").test(t)) return { key, label };
+    return null;
+  }
+  const SEV_LABEL = { red: "ร้ายแรง · ใบแดง", orange: "หนัก · ใบส้ม", yellow: "ปานกลาง · ใบเหลือง", fine: "เบา · ปรับ / บำเพ็ญ" };
+  function severityOf(text) {
+    if (/🟥|ใบแดง|แบน/.test(text)) return "red";
+    if (/🟧|ใบส้ม/.test(text)) return "orange";
+    if (/🟨|ใบเหลือง/.test(text)) return "yellow";
+    if (/ปรับ|บำเพ็ญ|ไม้|GD/.test(text)) return "fine";
+    return null;
+  }
+  function cardSeverity(texts) {
+    let best = null;
+    for (const t of texts) {
+      if (!/บทลงโทษ/.test(t)) continue;
+      const lv = severityOf(t);
+      if (lv && (!best || SEV_RANK[lv] > SEV_RANK[best])) best = lv;
+    }
+    return best;
+  }
+  const plain = (raw) => raw.replace(/\*\*/g, "");
+  const RULE_HEAD = /^\s*(\d{1,2}(?:\.\d{1,2})?\.?|ข้อ\s*\d+|§)\s/;
+
+  function blockHtml(r) {
+    const raw = r.text;
+    const lead = leadLabel(raw);
+    const sevAttr = (label) => { if (!isPenalty(label)) return ""; const lv = severityOf(raw); return lv ? ` data-sev="${lv}"` : ""; };
+    if (r.type === "li") {
+      if (lead) return `<li class="item${isPenalty(lead.label) ? " penalty" : ""}"${sevAttr(lead.label)}><span class="lbl">${esc(lead.label)}</span>${inline(lead.rest)}</li>`;
+      return `<li class="item">${inline(raw)}</li>`;
+    }
+    if (lead) return `<p class="para${isPenalty(lead.label) ? " penalty" : ""}"${sevAttr(lead.label)}><span class="lbl">${esc(lead.label)}</span>${inline(lead.rest)}</p>`;
+    return `<p class="para">${inline(raw)}</p>`;
+  }
+
+  function isTitle(r) {
+    if (r.type === "h2" || r.type === "h3") return true;
+    if (r.type === "h1" && SUB_NUMBER.test(plain(r.text))) return true;
+    const raw = r.text.trim();
+    if (!/^\*\*/.test(raw) || leadLabel(raw)) return false;
+    if (/^\*\*[^*]+\*\*\s*\[[A-Z]-[\d.\s]+\]?\s*$/.test(raw)) return true;
+    if (r.type !== "p") return false;
+    return RULE_HEAD.test(plain(raw)) && /^\*\*[^*]+\*\*\s*$/.test(raw);
+  }
+
+  const SUB_NUMBER = /^\s*\d+\.\d+/;
+  function isSection(r) {
+    if (r.type === "h1") return !SUB_NUMBER.test(plain(r.text));
+    if (r.type !== "p") return false;
+    const t = plain(r.text).trim();
+    return /^\*\*[^*]+\*\*$/.test(r.text.trim()) && /^(หมวด|ส่วนที่|ภาคผนวก)/.test(t);
+  }
+
+  function titleHtml(raw) {
+    const t = plain(raw).trim();
+    const code = t.match(/\s*(\[[A-Z]-[\d.\s]+\]?)\s*$/);
+    const name = code ? t.slice(0, code.index).trim() : t;
+    return `${esc(name)}${code ? `<span class="code">${esc(code[1].replace(/\s+/g, ""))}</span>` : ""}`;
+  }
+
+  let PAGES = [], BY = {};
+
+  function build(rows) {
+    BY = {}; PAGES = [];
+    for (const r of rows) {
+      if (!r.page || !r.text) continue;
+      if (!BY[r.page]) { BY[r.page] = { slug: r.page, title: r.page_title, rows: [] }; PAGES.push(BY[r.page]); }
+      BY[r.page].rows.push(r);
+    }
+    const rank = (r) => { const n = parseFloat(r.order); return Number.isFinite(n) ? n : Infinity; };
+    for (const p of PAGES) p.rows.sort((a, b) => rank(a) - rank(b));
+    document.getElementById("pages").innerHTML = PAGES.map((p) => `<li><a href="#${p.slug}" data-page="${p.slug}">${iconSvg(p.slug, "tab-ico")}${esc(p.title)}</a></li>`).join("");
+    const cat = document.getElementById("cat");
+    addEventListener("hashchange", () => { cat.open = false; });
+    document.addEventListener("click", (e) => { if (cat.open && (!cat.contains(e.target) || e.target.closest(".pages a"))) cat.open = false; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && cat.open) { cat.open = false; cat.querySelector("summary").focus(); } });
+  }
+
+  function render(slug, query) {
+    const page = BY[slug] || PAGES[0];
+    if (!page) return;
+    document.querySelectorAll(".pages a").forEach((a) => { if (a.dataset.page === page.slug) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.getElementById("catNow").innerHTML = iconSvg(page.slug, "tab-ico") + esc(page.title);
+
+    const rows = page.rows;
+    let i = 0;
+    const out = [];
+    const toc = [];
+    let docTitle = page.title;
+    if (rows.length && (rows[0].type === "h1" || /^\*\*[^*]+\*\*\s*$/.test(rows[0].text.trim()))) { docTitle = plain(rows[0].text).trim(); i = 1; }
+    const SEVKEY = '<div class="sevkey" aria-label="ระดับความร้ายแรง"><span><i style="background:var(--sev-red)"></i>ร้ายแรง · ใบแดง</span><span><i style="background:var(--sev-orange)"></i>หนัก · ใบส้ม</span><span><i style="background:var(--sev-yellow)"></i>ปานกลาง · ใบเหลือง</span><span><i style="background:var(--sev-fine)"></i>เบา · ปรับ / บำเพ็ญ</span></div>';
+    const titleHtmlWithEmoji = esc(docTitle).replace(/(\p{Extended_Pictographic}\uFE0F?)/gu, '<span class="emo">$1</span>');
+    out.push(`<header class="doc-head"><div class="head-row"><div class="head-text"><span class="eyebrow">${esc(page.title)}</span><h1>${titleHtmlWithEmoji}</h1></div></div></header>`);
+
+    const nests = rows.some((r) => r.type === "h3") && rows.some((r) => r.type === "h2");
+    let card = null;
+    let cardText = [];
+    let cardCase = null;
+    let group = null;
+    let groupIntro = false;
+    const emit = (html) => { if (group) group.cards.push(html); else out.push(html); };
+    const flush = () => {
+      if (!card) return;
+      if (groupIntro) {
+        groupIntro = false;
+        const sev = cardSeverity(cardText);
+        if (!sev && card.length) { group.intro = card.join(""); card = null; cardText = []; return; }
+      }
+      if (!card.length) { card = null; cardText = []; cardCase = null; return; }
+      if (cardCase) {
+        card.splice(card[0] && card[0].startsWith('<h3 class="rule-title">') ? 1 : 0, 0, `<span class="case-tag">${cardCase.label}</span>`);
+        emit(`<article class="rule" data-case="${cardCase.key}">${card.join("")}</article>`);
+        card = null; cardText = []; cardCase = null;
+        return;
+      }
+      const sev = cardSeverity(cardText);
+      const tag = sev ? `<span class="sev-tag">${SEV_LABEL[sev]}</span>` : "";
+      if (sev && card[0] && card[0].startsWith('<h3 class="rule-title">')) card.splice(1, 0, tag); else if (sev) card.unshift(tag);
+      emit(`<article class="rule"${sev ? ` data-sev="${sev}"` : ""}>${card.join("")}</article>`);
+      card = null; cardText = [];
+    };
+    const closeGroup = () => {
+      if (!group) return;
+      const g = group; group = null;
+      out.push(`<section class="group"><h3 class="group-title">${g.head}</h3>${g.intro ? `<div class="group-intro">${g.intro}</div>` : ""}${g.cards.join("")}</section>`);
+    };
+    let list = null;
+    const closeList = () => { if (list) { card.push(`<ul class="items">${list.join("")}</ul>`); list = null; } };
+    let secN = 0;
+
+    for (; i < rows.length; i++) {
+      const r = rows[i];
+      if (isSection(r)) {
+        closeList(); flush(); closeGroup();
+        const id = `${page.slug}-s${++secN}`;
+        out.push(`<h2 class="sec" id="${id}">${esc(plain(r.text).trim())}</h2>`);
+        toc.push({ id, text: plain(r.text).trim() });
+        continue;
+      }
+      if (nests && r.type === "h2") {
+        closeList(); flush(); closeGroup();
+        group = { head: titleHtml(r.text), intro: "", cards: [] };
+        card = []; groupIntro = true;
+        continue;
+      }
+      if (isTitle(r)) {
+        closeList(); flush();
+        card = [`<h3 class="rule-title">${titleHtml(r.text)}</h3>`];
+        cardCase = caseOfTitle(r.text);
+        continue;
+      }
+      if (!card) card = [];
+      cardText.push(r.text);
+      if (r.type === "li") { (list = list || []).push(blockHtml(r)); continue; }
+      closeList();
+      if ((r.type === "p") && /^\*\*[^*]+\*\*\s*$/.test(r.text.trim()) && !leadLabel(r.text)) { card.push(`<h4 class="sub">${esc(plain(r.text).trim())}</h4>`); continue; }
+      card.push(blockHtml(r));
+    }
+    closeList(); flush(); closeGroup();
+    out.push(`<p class="foot">ข้อความทั้งหมดตรงกับกฎฉบับทางการของ GHOST TOWNS</p>`);
+
+    const doc = document.getElementById("doc");
+    doc.innerHTML = out.join("");
+    if (doc.querySelector(".rule[data-sev]")) doc.querySelector(".doc-head .head-row").insertAdjacentHTML("afterend", SEVKEY);
+    if (doc.querySelector(".rule[data-case]")) {
+      const found = CASE_OF.filter(([, key]) => doc.querySelector(`.rule[data-case="${key}"]`));
+      doc.querySelector(".doc-head .head-row").insertAdjacentHTML("afterend", `<div class="sevkey" aria-label="ประเภทคดี">${found.map(([, key, label]) => `<span><i style="background:var(--case-${key})${key === "black" ? ";box-shadow:0 0 0 1.5px rgba(255,255,255,.55)" : ""}"></i>${label}</span>`).join("")}</div>`);
+    }
+    if (toc.length > 1) doc.querySelector(".doc-head").insertAdjacentHTML("beforeend", `<ul class="jump" aria-label="ไปยังหมวด">${toc.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ul>`);
+    for (const [emoji, cls] of Object.entries(CARD)) doc.querySelectorAll(".para, .item").forEach((n) => { if (n.textContent.includes(emoji)) n.classList.add("has-" + cls); });
+    if (query) highlight(query);
+  }
+
+  function highlight(q) {
+    const doc = document.getElementById("doc");
+    const needle = q.trim().toLowerCase();
+    let hits = 0;
+    doc.querySelectorAll(".rule, .sec, .group, .group-intro").forEach((el) => {
+      const match = el.textContent.toLowerCase().includes(needle);
+      el.hidden = !match;
+      if (match && el.classList.contains("rule")) hits++;
+    });
+    const walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.toLowerCase().includes(needle)) nodes.push(walker.currentNode);
+    for (const n of nodes) {
+      const v = n.nodeValue, low = v.toLowerCase();
+      const frag = document.createDocumentFragment();
+      let k = 0, j;
+      while ((j = low.indexOf(needle, k)) >= 0) {
+        frag.append(v.slice(k, j));
+        const m = document.createElement("mark"); m.textContent = v.slice(j, j + needle.length); frag.append(m);
+        k = j + needle.length;
+      }
+      frag.append(v.slice(k));
+      n.replaceWith(frag);
+    }
+    let note = doc.querySelector(".search-note");
+    if (!note) { note = document.createElement("p"); note.className = "status search-note"; doc.querySelector(".doc-head").after(note); }
+    note.textContent = hits ? `พบ ${hits} ข้อที่มีคำว่า "${q.trim()}" ในหน้านี้` : `ไม่พบ "${q.trim()}" ในหน้านี้ ลองเปลี่ยนหมวดด้านบน`;
+  }
+
+  function current() {
+    const h = location.hash.slice(1);
+    if (BY[h]) return { page: h };
+    const sec = h.match(/^([a-z]+)-s\d+$/);
+    if (sec && BY[sec[1]]) return { page: sec[1], sec: h };
+    return { page: PAGES[0] && PAGES[0].slug };
+  }
+
+  let shownPage = null;
+  function route() {
+    const c = current();
+    const q = document.getElementById("q").value;
+    if (c.page !== shownPage) { render(c.page, q.trim() ? q : ""); shownPage = c.page; if (!c.sec) window.scrollTo({ top: 0 }); }
+    if (c.sec) document.getElementById(c.sec)?.scrollIntoView();
+  }
+
+  async function load() {
+    const sources = SHEET_CSV_URL ? [SHEET_CSV_URL, FALLBACK_CSV] : [FALLBACK_CSV];
+    for (const url of sources) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const rows = parseCsv(await res.text());
+        if (rows.length) return rows;
+      } catch (e) {}
+    }
+    return [];
+  }
+
+  load().then((rows) => {
+    if (!rows.length) { document.getElementById("doc").innerHTML = '<div class="empty">โหลดกฎไม่สำเร็จ ลองรีเฟรชหน้านี้</div>'; return; }
+    build(rows);
+    route();
+  });
+  addEventListener("hashchange", route);
+  let qTimer;
+  document.getElementById("q").addEventListener("input", (e) => {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => { shownPage = null; const c = current(); render(c.page, e.target.value.trim() ? e.target.value : ""); shownPage = c.page; }, 180);
+  });
+</script>
